@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import List from './List'
 import Alert from './Alert'
 
@@ -24,9 +24,9 @@ function App() {
     localStorage.setItem('list',JSON.stringify(list))
   }, [list])
 
-  const showAlert = (show = false, type = '', msg = '') => {
+  const showAlert = useCallback((show = false, type = '', msg = '') => {
     setAlert({ show, type, msg });
-  };
+  }, []);
 
   function editItem(id){
     let choosenItem = list.find((item) => (item.id)===id)
